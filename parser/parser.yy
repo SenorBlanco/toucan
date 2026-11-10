@@ -37,6 +37,7 @@ static void PushFile(const char* filename);
 static NodeVector* nodes_;
 static ScopeStack scopeStack_;
 static std::vector<std::string> includePaths_;
+static std::vector<std::string> numberedStrings_;
 static Stmts* rootStmts_;
 static std::unordered_set<std::string> includedFiles_;
 static std::stack<FileLocation> fileStack_;
@@ -666,6 +667,12 @@ FILE* IncludeFile(const char* filename) {
   includedFiles_.insert(*path);
   PushFile(path->c_str());
   return f;
+}
+
+int NumberString(const char* string) {
+  int id = numberedStrings_.size();
+  numberedStrings_.push_back(string);
+  return id;
 }
 
 void PopFile() {

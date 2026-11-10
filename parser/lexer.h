@@ -20,6 +20,7 @@ extern void        IncLineNum();
 extern void        yyerror(const char* str);
 extern void        yyerrorf(const char *fmt, ...);
 extern FILE*       IncludeFile(const char* filename);
+extern int         NumberString(const char* string);
 extern void        PopFile();
 extern int         lex();
 extern void        lex_destroy();

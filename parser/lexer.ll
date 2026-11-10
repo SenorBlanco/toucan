@@ -379,9 +379,20 @@ bool include() {
   return true;
 }
 
+bool numbered_string() {
+  if (peek() != T_STRING_LITERAL) return false;
+
+  consume();
+
+  currentToken_ = T_UINT_LITERAL;
+  yylval.i = NumberString(yylval.identifier);
+
+  return true;
+}
+
 bool directive() {
   if (!accept('#')) return false;
-  if (def() || undef() || include()) return true;
+  if (def() || undef() || include() || numbered_string()) return true;
 
   yyerror("invalid directive");
   consume();
