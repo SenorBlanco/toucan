@@ -1,7 +1,7 @@
 #include "string.t"
 
 class Test {
-  static Expect(expr : bool, file : ^[]ubyte = System.GetSourceFile(), line : uint = System.GetSourceLine()) {
+  global Expect(expr : bool, file : ^[]ubyte = System.GetSourceFile(), line : uint = System.GetSourceLine()) {
     if (!expr) {
       System.Print(file);
       System.Print(":");
@@ -9,7 +9,7 @@ class Test {
       System.PrintLine(": expectation failed");
     }
   }
-  static Assert(expr : bool, file : ^[]ubyte = System.GetSourceFile(), line : uint = System.GetSourceLine()) {
+  global Assert(expr : bool, file : ^[]ubyte = System.GetSourceFile(), line : uint = System.GetSourceLine()) {
     if (!expr) {
       System.Print(file);
       System.Print(":");

@@ -1,7 +1,7 @@
 #include "include/test.t"
 
 class Bar {
-  static Foo(i : int, f : float) : float {
+  global Foo(i : int, f : float) : float {
     return f - i as float;
   }
 }

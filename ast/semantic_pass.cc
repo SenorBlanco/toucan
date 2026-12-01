@@ -336,7 +336,7 @@ Result SemanticPass::Visit(MethodDecl* decl) {
   method->stmts = decl->GetBody();
   method->initializer = decl->GetInitializer();
   method->workgroupSize = decl->GetWorkgroupSize();
-  if (!(decl->GetModifiers() & Method::Modifier::Static)) {
+  if (!(decl->GetModifiers() & Method::Modifier::Global)) {
     Type* thisType = types_->GetQualifiedType(classType, decl->GetThisQualifiers());
     thisType = types_->GetRawPtrType(thisType);
     method->AddFormalArg("this", thisType, nullptr);
@@ -407,9 +407,9 @@ Result SemanticPass::ResolveMethodCall(Expr*       expr,
     }
     return nullptr;
   }
-  if (!(method->modifiers & Method::Modifier::Static)) {
+  if (!(method->modifiers & Method::Modifier::Global)) {
     if (!expr) {
-      return Error("attempt to call non-static method \"%s\" on class \"%s\"", id.c_str(),
+      return Error("attempt to call non-global method \"%s\" on class \"%s\"", id.c_str(),
                    classType->ToString().c_str());
     } else {
       newArgList[0] = expr;
@@ -572,7 +572,7 @@ Result SemanticPass::Visit(UnresolvedMethodCall* node) {
   return ResolveMethodCall(expr, classType, id, arglist);
 }
 
-Result SemanticPass::Visit(UnresolvedStaticMethodCall* node) {
+Result SemanticPass::Visit(UnresolvedGlobalMethodCall* node) {
   std::string id = node->GetID();
   ArgList*    arglist = Resolve(node->GetArgList());
   if (!arglist) return nullptr;
@@ -731,7 +731,7 @@ Result SemanticPass::Visit(UnresolvedDot* node) {
   }
 }
 
-Result SemanticPass::Visit(UnresolvedStaticDot* node) {
+Result SemanticPass::Visit(UnresolvedGlobalDot* node) {
   std::string id = node->GetID();
   if (node->GetType()->IsEnum()) {
     auto decl = static_cast<ASTEnumType*>(node->GetType())->GetDecl();
@@ -1155,7 +1155,7 @@ bool SemanticPass::MatchArgs(Expr*               thisExpr,
                              TypeTable*          types,
                              std::vector<Expr*>* newArgList) {
   std::vector<Expr*> result(m->formalArgList.size());
-  int                offset = m->modifiers & Method::Modifier::Static ? 0 : 1;
+  int                offset = m->modifiers & Method::Modifier::Global ? 0 : 1;
   if (args->IsNamed()) {
     for (auto arg : args->GetArgs()) {
       int index = FindFormalArg(arg, m, types);
@@ -1174,7 +1174,7 @@ bool SemanticPass::MatchArgs(Expr*               thisExpr,
       result[i + offset] = expr;
     }
   }
-  if (!(m->modifiers & Method::Modifier::Static) && thisExpr && !thisExpr->GetType(types)->CanWidenTo(m->formalArgList[0]->type)) {
+  if (!(m->modifiers & Method::Modifier::Global) && thisExpr && !thisExpr->GetType(types)->CanWidenTo(m->formalArgList[0]->type)) {
     return false;
   }
   for (int i = offset; i < result.size(); ++i) {

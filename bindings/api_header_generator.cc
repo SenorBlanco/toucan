@@ -247,7 +247,7 @@ Result APIHeaderGenerator::Visit(MethodDecl* node) {
   if (node->GetModifiers() & Method::Modifier::DeviceOnly) return {};
   auto className = currentClassDecl_->GetName();
   bool isConstructor = node->GetID() == className;
-  bool hasThisPtr = !(node->GetModifiers() & Method::Modifier::Static) && !isConstructor;
+  bool hasThisPtr = !(node->GetModifiers() & Method::Modifier::Global) && !isConstructor;
   header_ << "TOUCAN_EXPORT ";
   node->GetReturnType()->Accept(this);
   auto formalArgs = node->GetFormalArguments();
@@ -298,7 +298,7 @@ Result APIHeaderGenerator::Visit(TempVarExpr* node) {
   return {};
 }
 
-Result APIHeaderGenerator::Visit(UnresolvedStaticDot* node) {
+Result APIHeaderGenerator::Visit(UnresolvedGlobalDot* node) {
   node->GetType()->Accept(this);
   return {};
 }

@@ -15,10 +15,10 @@ class Funky {
 }
 
 class C {
-  static vecify(a : float, b : float, c : float, d : float) : float<4> {
+  global vecify(a : float, b : float, c : float, d : float) : float<4> {
     return float<4>{a, b, c, d};
   }
-  static defunkify(f : Funky) {
+  global defunkify(f : Funky) {
   }
 }
 

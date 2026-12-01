@@ -299,15 +299,15 @@ Method::Method(int m, Type* r, std::string n, ClassType* c)
 
 std::string Method::ToString() const {
   std::string result;
-  bool isStatic = (modifiers & Method::Modifier::Static) != 0;
+  bool isGlobal = (modifiers & Method::Modifier::Global) != 0;
   result += classType->ToString() + "." + name + "(";
   for (const auto& arg : formalArgList) {
-    if (arg == formalArgList.front() && !isStatic) { continue; }
+    if (arg == formalArgList.front() && !isGlobal) { continue; }
     result += arg->type->ToString();
     if (arg != formalArgList.back()) { result += ", "; }
   }
   result += ") ";
-  if (!isStatic) {
+  if (!isGlobal) {
     int qualifiers;
     Type* thisType = formalArgList.front()->type;
     assert(thisType->IsPtr());

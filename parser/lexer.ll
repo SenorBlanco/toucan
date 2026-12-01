@@ -99,7 +99,7 @@ return  { return T_RETURN; }
 new     { return T_NEW; }
 class   { return T_CLASS; }
 enum    { return T_ENUM; }
-static  { return T_STATIC; }
+global  { return T_GLOBAL; }
 vertex  { return T_VERTEX; }
 index   { return T_INDEX; }
 fragment { return T_FRAGMENT; }

@@ -1,6 +1,6 @@
 #include "include/test.t"
 class C<T> {
-  static Foo(a = 3) : T {
+  global Foo(a = 3) : T {
     return a as T;
   }
 }

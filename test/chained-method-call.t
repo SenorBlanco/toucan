@@ -7,7 +7,7 @@ class Foo {
     f.value = value + 1.0;
     return f;
   }
-  static zero() : Foo {
+  global zero() : Foo {
     var f : Foo;
     f.value = 0.0;
     return f;

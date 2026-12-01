@@ -6,12 +6,12 @@ class Vertex {
 }
 
 class Transform3 {
-  static Scale(v : float<2>) : float<3,3> {
+  global Scale(v : float<2>) : float<3,3> {
     return float<3,3>{float<3>{v.x, 0.0, 0.0},
                       float<3>{0.0, v.y, 0.0},
                       float<3>{0.0, 0.0, 1.0}};
   }
-  static Translation(v : float<2>) : float<3,3> {
+  global Translation(v : float<2>) : float<3,3> {
     return float<3,3>{float<3>{1.0, 0.0, 0.0},
                       float<3>{0.0, 1.0, 0.0},
                       float<3>{v.x, v.y, 1.0}};

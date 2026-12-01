@@ -291,7 +291,7 @@ struct Method {
   std::string             mangledName;
   int                     index = -1;
   enum Modifier {
-    Static =     1<<0,
+    Global =     1<<0,
     DeviceOnly = 1<<1,
     Vertex =     1<<2,
     Fragment =   1<<3,

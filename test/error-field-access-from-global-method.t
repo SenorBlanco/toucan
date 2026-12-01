@@ -1,5 +1,5 @@
 class Foo {
-  static bar() : float {
+  global bar() : float {
     return baz;
   }
   var baz : float;

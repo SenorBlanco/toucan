@@ -152,7 +152,7 @@ void GenBindings::EmitMethod(Method* method) {
   int classTypeID = EmitType(method->classType);
   int returnTypeID = EmitType(method->returnType);
   file_ << "  m = new Method(0";
-  if (method->modifiers & Method::Modifier::Static) { file_ << " | Method::Modifier::Static"; }
+  if (method->modifiers & Method::Modifier::Global) { file_ << " | Method::Modifier::Global"; }
   if (method->modifiers & Method::Modifier::DeviceOnly) { file_ << " | Method::Modifier::DeviceOnly"; }
   if (method->modifiers & Method::Modifier::Vertex) { file_ << " | Method::Modifier::Vertex"; }
   if (method->modifiers & Method::Modifier::Fragment) { file_ << " | Method::Modifier::Fragment"; }

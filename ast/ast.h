@@ -523,9 +523,9 @@ class UnresolvedDot : public Expr {
   std::string id_;
 };
 
-class UnresolvedStaticDot : public Expr {
+class UnresolvedGlobalDot : public Expr {
  public:
-  UnresolvedStaticDot(ASTType* type, std::string id);
+  UnresolvedGlobalDot(ASTType* type, std::string id);
   Result      Accept(Visitor* visitor) override;
   Type*       GetType(TypeTable* types) override { return nullptr; }
   ASTType*    GetType() { return type_; }
@@ -562,9 +562,9 @@ class UnresolvedMethodCall : public Expr {
   ArgList*    arglist_;
 };
 
-class UnresolvedStaticMethodCall : public Expr {
+class UnresolvedGlobalMethodCall : public Expr {
  public:
-  UnresolvedStaticMethodCall(ASTType* baseType, std::string id, ArgList* arglist);
+  UnresolvedGlobalMethodCall(ASTType* baseType, std::string id, ArgList* arglist);
   Result      Accept(Visitor* visitor) override;
   Type*       GetType(TypeTable* types) override { return nullptr; }
   ASTType*    GetBaseType() { return baseType_; }
@@ -1194,12 +1194,12 @@ class Visitor {
   virtual Result Visit(UnresolvedCastExpr* node) { return Default(node); }
   virtual Result Visit(UnresolvedInitializer* node) { return Default(node); }
   virtual Result Visit(UnresolvedDot* node) { return Default(node); }
-  virtual Result Visit(UnresolvedStaticDot* node) { return Default(node); }
+  virtual Result Visit(UnresolvedGlobalDot* node) { return Default(node); }
   virtual Result Visit(UnresolvedIdentifier* node) { return Default(node); }
   virtual Result Visit(UnresolvedListExpr* node) { return Default(node); }
   virtual Result Visit(UnresolvedNewExpr* node) { return Default(node); }
   virtual Result Visit(UnresolvedMethodCall* node) { return Default(node); }
-  virtual Result Visit(UnresolvedStaticMethodCall* node) { return Default(node); }
+  virtual Result Visit(UnresolvedGlobalMethodCall* node) { return Default(node); }
   virtual Result Visit(VarDeclaration* node) { return Default(node); }
   virtual Result Visit(VarExpr* node) { return Default(node); }
   virtual Result Visit(LoadExpr* node) { return Default(node); }

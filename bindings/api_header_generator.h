@@ -55,7 +55,7 @@ class APIHeaderGenerator : public Visitor {
   Result        Visit(TempVarExpr* node) override;
   Result        Visit(UIntConstant* constant) override;
   Result        Visit(UnresolvedInitializer* node) override;
-  Result        Visit(UnresolvedStaticDot* node) override;
+  Result        Visit(UnresolvedGlobalDot* node) override;
   Result        Visit(VarDeclaration* node) override;
   Result        Visit(ConstDecl* node) override;
   Result        Visit(MethodDecl* node) override;

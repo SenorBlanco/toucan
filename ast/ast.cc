@@ -215,7 +215,7 @@ ArrayAccess::ArrayAccess(Expr* expr, Expr* index) : expr_(expr), index_(index) {
 UnresolvedMethodCall::UnresolvedMethodCall(Expr* expr, std::string id, ArgList* arglist)
     : expr_(expr), id_(id), arglist_(arglist) {}
 
-UnresolvedStaticMethodCall::UnresolvedStaticMethodCall(ASTType*    baseType,
+UnresolvedGlobalMethodCall::UnresolvedGlobalMethodCall(ASTType*    baseType,
                                                        std::string id,
                                                        ArgList*    arglist)
     : baseType_(baseType), id_(id), arglist_(arglist) {}
@@ -245,7 +245,7 @@ ZeroInitStmt::ZeroInitStmt(Expr* lhs) : lhs_(lhs) {}
 
 UnresolvedDot::UnresolvedDot(Expr* expr, std::string id) : expr_(expr), id_(id) {}
 
-UnresolvedStaticDot::UnresolvedStaticDot(ASTType* type, std::string id) : type_(type), id_(id) {}
+UnresolvedGlobalDot::UnresolvedGlobalDot(ASTType* type, std::string id) : type_(type), id_(id) {}
 
 SmartToRawPtr::SmartToRawPtr(Expr* expr) : expr_(expr) {}
 
@@ -492,8 +492,8 @@ Result UnresolvedListExpr::Accept(Visitor* visitor) { return visitor->Visit(this
 Result UnresolvedInitializer::Accept(Visitor* visitor) { return visitor->Visit(this); }
 Result UnresolvedMethodCall::Accept(Visitor* visitor) { return visitor->Visit(this); }
 Result UnresolvedNewExpr::Accept(Visitor* visitor) { return visitor->Visit(this); }
-Result UnresolvedStaticDot::Accept(Visitor* visitor) { return visitor->Visit(this); }
-Result UnresolvedStaticMethodCall::Accept(Visitor* visitor) { return visitor->Visit(this); }
+Result UnresolvedGlobalDot::Accept(Visitor* visitor) { return visitor->Visit(this); }
+Result UnresolvedGlobalMethodCall::Accept(Visitor* visitor) { return visitor->Visit(this); }
 Result VarDeclaration::Accept(Visitor* visitor) { return visitor->Visit(this); }
 Result Decls::Accept(Visitor* visitor) { return visitor->Visit(this); }
 Result VarExpr::Accept(Visitor* visitor) { return visitor->Visit(this); }

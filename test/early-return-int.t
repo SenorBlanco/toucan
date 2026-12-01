@@ -1,7 +1,7 @@
 #include "include/test.t"
 
 class C {
-  static m() : float {
+  global m() : float {
     if (1 == 2) {
       return 0.0;
     }

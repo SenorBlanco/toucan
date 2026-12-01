@@ -2,7 +2,7 @@
 
 using Vertex = float<2>;
 class Pipeline {
-  static deviceonly helper(v : *VertexInput<Vertex>) : Vertex { return v.Get(); }
+  global deviceonly helper(v : *VertexInput<Vertex>) : Vertex { return v.Get(); }
   vertex main(vb : &VertexBuiltins) { vb.position = {@Pipeline.helper(vertices), 0.0, 1.0}; }
   fragment main(fb : &FragmentBuiltins) { fragColor.Set( {0.0, 1.0, 0.0, 1.0} ); }
   var vertices : *VertexInput<Vertex>;
