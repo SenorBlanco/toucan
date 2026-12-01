@@ -1443,6 +1443,24 @@ void System_PrintLine(Array* buffer) {
 }
 #endif
 
+Object* System_GetString(uint8_t id) {
+  static Object result;
+#if defined(_WIN32) && (defined(_M_IX86) || defined(__i386__))
+  ControlBlock* controlBlock =
+      static_cast<ControlBlock*>(_aligned_malloc(sizeof(ControlBlock), 16));
+#else
+  ControlBlock* controlBlock = static_cast<ControlBlock*>(malloc(sizeof(ControlBlock)));
+#endif
+  result.ptr = nullptr; // FindNumberedString(i);
+  controlBlock->strongRefs = 2;
+  controlBlock->weakRefs = 2;
+  controlBlock->type = nullptr; // uint8 array type
+  controlBlock->arrayLength = 0; // strlen(result.ptr);
+  controlBlock->deleter = nullptr;
+  result.controlBlock = controlBlock;
+  return &result;
+}
+
 void System_Abort() {
   printf("  Y__Y\n");
   printf("--\\__(x)==     (pining for the fjords)\n");

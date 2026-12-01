@@ -392,6 +392,7 @@ class System {
   static PrintLine(str : &[]ubyte);
   static GetSourceFile() : *[]ubyte;
   static GetSourceLine() : uint;
+  static GetString(id : uint) : *[]ubyte;
   static Abort();
 }
 

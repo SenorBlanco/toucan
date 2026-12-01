@@ -1,7 +1,10 @@
 #include "include/test.t"
 
-var s0 = #"test";
-var s1 = #"test2";
+var n0 = #"test";
+var n1 = #"test2";
 
-Test.Expect(s0 == 0u);
-Test.Expect(s1 == 1u);
+var s0 = System.GetString(n0);
+var s1 = System.GetString(n1);
+
+Test.Expect(n0 == 0u);
+Test.Expect(n1 == 1u);

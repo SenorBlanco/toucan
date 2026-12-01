@@ -18,6 +18,7 @@
 #include <string.h>
 #include <optional>
 #include <unordered_map>
+#include <unordered_set>
 #include <stack>
 #include <string>
 
@@ -30,7 +31,7 @@ using namespace Toucan;
 
 extern ASTType* FindType(const char* str);
 
-std::unordered_map<std::string, std::string> identifiers_;
+std::unordered_set<std::string> identifiers_;
 
 #define YY_NEVER_INTERACTIVE 1
 
@@ -131,8 +132,8 @@ ushort  { return T_USHORT; }
 half    { return T_HALF; }
 
 {ALPHA}{ALPHANUM}* {
-  identifiers_[yytext] = yytext;
-  yylval.identifier = identifiers_[yytext].c_str();
+  auto it = identifiers_.insert(yytext);
+  yylval.identifier = it.first->c_str();
   return T_IDENTIFIER;
 }
 
@@ -141,8 +142,8 @@ half    { return T_HALF; }
     if (*s == '\n') IncLineNum();
   }
   std::string s(yytext + 1, strlen(yytext) - 2);
-  identifiers_[yytext] = s;
-  yylval.identifier = identifiers_[yytext].c_str();
+  auto it = identifiers_.insert(s);
+  yylval.identifier = it.first->c_str();
   return T_STRING_LITERAL;
 }
 
