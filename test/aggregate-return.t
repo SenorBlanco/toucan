@@ -1,7 +1,7 @@
 #include "include/test.t"
 class Foo {
   var value : float;
-  static One() : Foo {
+  global One() : Foo {
     var f = Foo{};
     f.value = 1.0;
     return f;

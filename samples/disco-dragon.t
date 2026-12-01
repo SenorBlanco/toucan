@@ -162,7 +162,7 @@ class DeferredRenderBufferBindings {
 }
 
 class DeferredRender : TextureQuadPass {
-  deviceonly static worldFromScreenCoord(camera : Camera, coord : float<2>, depthSample : float) : float<3> {
+  deviceonly global worldFromScreenCoord(camera : Camera, coord : float<2>, depthSample : float) : float<3> {
     // Reconstruct world-space position from the screen coordinates.
     var posClip = float<4>(coord.x * 2.0 - 1.0, (1.0 - coord.y) * 2.0 - 1.0, depthSample, 1.0);
     var posWorldW = camera.invViewProjectionMatrix * posClip;

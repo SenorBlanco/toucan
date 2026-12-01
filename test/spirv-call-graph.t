@@ -3,10 +3,10 @@
 var device = new Device();
 
 class Pipeline {
-  static a() : float {
+  global a() : float {
     return 5.0;
   }
-  static b() : float {
+  global b() : float {
     return Pipeline.a();
   }
   compute(1, 1, 1) main(cb : &ComputeBuiltins) {

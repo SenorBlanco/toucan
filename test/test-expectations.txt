@@ -131,9 +131,9 @@ test/error-duplicate-enum.t
 error-duplicate-enum.t:4: type is already declared as non-enum
 test/error-expectation-failed.t
 test/error-expectation-failed.t:4: expectation failed
-test/error-field-access-from-static-method.t
-error-field-access-from-static-method.t:3:  unknown symbol "this"
-error-field-access-from-static-method.t:3:  unknown symbol "this"
+test/error-field-access-from-global-method.t
+error-field-access-from-global-method.t:3:  unknown symbol "this"
+error-field-access-from-global-method.t:3:  unknown symbol "this"
 test/error-forward-var.t
 error-forward-var.t:1:  unknown symbol "a"
 test/error-hex-literal-too-large.t
@@ -213,11 +213,11 @@ error-non-addable-qualifiers.t:11:  cannot store a value of type "*Buffer<[]uint
 error-non-addable-qualifiers.t:14:  cannot store a value of type "*Texture2D<RGBA8unorm>" to a location of type "*sampleable Texture2D<RGBA8unorm>"
 error-non-addable-qualifiers.t:15:  cannot store a value of type "*Texture2D<RGBA8unorm>" to a location of type "*renderable Texture2D<RGBA8unorm>"
 error-non-addable-qualifiers.t:16:  cannot store a value of type "*Texture2D<RGBA8unorm>" to a location of type "*sampleable renderable Texture2D<RGBA8unorm>"
+test/error-non-global-method-called-globally.t
+error-non-global-method-called-globally.t:5:  attempt to call non-global method "bar" on class "Foo"
 test/error-non-removable-qualifiers.t
 error-non-removable-qualifiers.t:4:  cannot store a value of type "&readonly float" to a location of type "&float"
 error-non-removable-qualifiers.t:5:  cannot store a value of type "&writeonly float" to a location of type "&float"
-test/error-non-static-method-called-statically.t
-error-non-static-method-called-statically.t:5:  attempt to call non-static method "bar" on class "Foo"
 test/error-parent-not-a-class.t
 error-parent-not-a-class.t:1:  parent type "int" is not class type
 error-parent-not-a-class.t:8:  parent "float" is not class type
@@ -385,6 +385,8 @@ test/file-location.t
 test/file-location.t:4
 test/for-stmt.t
 test/forward-field.t
+test/global-method-with-args.t
+test/global-method.t
 test/hello-split.t
 Hello, world.
 test/hello.t
@@ -457,8 +459,6 @@ test/spirv-if-stmt.t
 test/spirv-insert-element.t
 test/spirv-uint.t
 test/stack-method-call.t
-test/static-method-with-args.t
-test/static-method.t
 test/store-null.t
 test/string-conversions.t
 0

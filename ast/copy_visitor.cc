@@ -294,14 +294,14 @@ Result CopyVisitor::Visit(UnresolvedNewExpr* expr) {
   return Make<UnresolvedNewExpr>(type, length, argList, expr->IsConstructor());
 }
 
-Result CopyVisitor::Visit(UnresolvedStaticDot* node) {
-  return Make<UnresolvedStaticDot>(Resolve(node->GetType()), node->GetID());
+Result CopyVisitor::Visit(UnresolvedGlobalDot* node) {
+  return Make<UnresolvedGlobalDot>(Resolve(node->GetType()), node->GetID());
 }
 
-Result CopyVisitor::Visit(UnresolvedStaticMethodCall* node) {
+Result CopyVisitor::Visit(UnresolvedGlobalMethodCall* node) {
   RESOLVE_OR_DIE(argList, node->GetArgList());
 
-  return Make<UnresolvedStaticMethodCall>(node->GetBaseType(), node->GetID(), argList);
+  return Make<UnresolvedGlobalMethodCall>(node->GetBaseType(), node->GetID(), argList);
 }
 
 Result CopyVisitor::Visit(UnresolvedIdentifier* node) {

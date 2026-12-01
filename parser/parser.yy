@@ -137,7 +137,7 @@ static void DefineType(std::string id, ASTType* type) {
 %token T_READONLY T_WRITEONLY T_COHERENT T_DEVICEONLY T_HOSTREADABLE T_HOSTWRITEABLE
 %token T_INT T_UINT T_FLOAT T_DOUBLE T_BOOL T_BYTE T_UBYTE T_SHORT T_USHORT
 %token T_HALF
-%token T_STATIC T_VERTEX T_FRAGMENT T_COMPUTE T_THIS
+%token T_GLOBAL T_VERTEX T_FRAGMENT T_COMPUTE T_THIS
 %token T_INDEX T_UNIFORM T_STORAGE T_SAMPLEABLE T_RENDERABLE
 %token T_USING T_INLINE T_UNFILTERABLE
 %right '=' T_ADD_EQUALS T_SUB_EQUALS T_MUL_EQUALS T_DIV_EQUALS
@@ -356,7 +356,7 @@ template_formal_arguments:
   ;
 
 method_modifier:
-    T_STATIC                                { $$ = Method::Modifier::Static; }
+    T_GLOBAL                                { $$ = Method::Modifier::Global; }
   | T_DEVICEONLY                            { $$ = Method::Modifier::DeviceOnly; }
   | T_VERTEX                                { $$ = Method::Modifier::Vertex; }
   | T_FRAGMENT                              { $$ = Method::Modifier::Fragment; }
@@ -530,14 +530,14 @@ assignable:
   | assignable '[' opt_expr T_DOTDOT opt_expr ']'
                                             { $$ = Make<SliceExpr>($1, $3, $5); }
   | assignable '.' T_IDENTIFIER             { $$ = Make<UnresolvedDot>($1, $3); }
-  | simple_type '.' T_IDENTIFIER            { $$ = Make<UnresolvedStaticDot>($1, $3); }
+  | simple_type '.' T_IDENTIFIER            { $$ = Make<UnresolvedGlobalDot>($1, $3); }
   | assignable '.' T_IDENTIFIER '(' arguments ')'
                                             { $$ = Make<UnresolvedMethodCall>($1, $3, $5); }
   | T_IDENTIFIER '(' arguments ')'
                                             { auto* t = Make<UnresolvedIdentifier>("this");
                                               $$ = Make<UnresolvedMethodCall>(t, $1, $3); }
   | simple_type '.' T_IDENTIFIER '(' arguments ')'
-                                            { $$ = Make<UnresolvedStaticMethodCall>($1, $3, $5); }
+                                            { $$ = Make<UnresolvedGlobalMethodCall>($1, $3, $5); }
   | assignable ':'                          { $$ = Make<SmartToRawPtr>(Make<LoadExpr>($1)); }
   | initializer                             { $$ = Make<TempVarExpr>(nullptr, $1); }
   ;

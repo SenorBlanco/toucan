@@ -331,13 +331,13 @@ Method* ShaderPrepPass::Run(Method* entryPoint) {
   methodModifiers_ = entryPoint->modifiers;
   const auto& formalArgList = entryPoint->formalArgList;
 
-  int argIndex = entryPoint->modifiers & Method::Modifier::Static ? 0 : 1;
+  int argIndex = entryPoint->modifiers & Method::Modifier::Global ? 0 : 1;
   auto builtins = formalArgList[argIndex];
   auto inputs = formalArgList.size() > 2 ? formalArgList[argIndex + 1] : nullptr;
   std::shared_ptr<Var> thisVar;
 
   std::vector<Expr*> globalArgs;
-  if (!(entryPoint->modifiers & Method::Modifier::Static)) {
+  if (!(entryPoint->modifiers & Method::Modifier::Global)) {
     thisVar = std::make_shared<Var>("this", types_->GetRawPtrType(entryPoint->classType));
     VarVector pipelineVars;
     ExtractPipelineVars(entryPoint->classType, &pipelineVars);

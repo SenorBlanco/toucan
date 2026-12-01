@@ -3,7 +3,7 @@ class Edge {
   var faceNormal : float<3>;
   var next : *Edge;
 
-  static Create(v2 : uint, faceNormal : float<3>, head : &*Edge) : *Edge {
+  global Create(v2 : uint, faceNormal : float<3>, head : &*Edge) : *Edge {
     var edge = new Edge;
     edge.v2 = v2;
     edge.faceNormal = faceNormal;

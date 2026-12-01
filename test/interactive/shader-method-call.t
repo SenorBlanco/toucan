@@ -4,7 +4,7 @@ using Vertex = float<2>;
 
 class Pipeline {
   vertex main(vb : &VertexBuiltins) { vb.position = {@position.Get(), 0.0, 1.0}; }
-  static green() : float<4> { return float<4>(0.0, 1.0, 0.0, 1.0); }
+  global green() : float<4> { return float<4>(0.0, 1.0, 0.0, 1.0); }
   fragment main(fb : &FragmentBuiltins) { fragColor.Set(Pipeline.green()); }
   var position : *VertexInput<Vertex>;
   var fragColor : *ColorOutput<PreferredPixelFormat>;

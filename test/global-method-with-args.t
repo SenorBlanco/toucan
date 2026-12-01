@@ -1,7 +1,7 @@
 #include "include/test.t"
 
 class Foo {
-  static whee(x : float, y : float) : float {
+  global whee(x : float, y : float) : float {
     return x * y;
   }
 };

@@ -5,7 +5,7 @@ class C {
 }
 
 class D {
-  static RunTest(c : &C = {}) {
+  global RunTest(c : &C = {}) {
     Test.Expect(c.i == 42);
   }
 }

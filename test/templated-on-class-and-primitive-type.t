@@ -9,7 +9,7 @@ class Foo<T> {
 }
 
 class Bar {
-  static GetFloat() : float {
+  global GetFloat() : float {
     return 5.0;
   }
 }

@@ -1,12 +1,12 @@
 #include "include/test.t"
 
 class C {
-  static pf(a : &[3]int) {
+  global pf(a : &[3]int) {
     Test.Expect(a[0] == 3);
     Test.Expect(a[1] == 2);
     Test.Expect(a[2] == 1);
   }
-  static pv(a : &[]int) {
+  global pv(a : &[]int) {
     Test.Expect(a[0] == 3);
     Test.Expect(a[1] == 2);
     Test.Expect(a[2] == 1);

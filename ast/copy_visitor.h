@@ -66,8 +66,8 @@ class CopyVisitor : public Visitor {
   Result        Visit(UnresolvedIdentifier* node) override;
   Result        Visit(UnresolvedListExpr* node) override;
   Result        Visit(UnresolvedMethodCall* node) override;
-  Result        Visit(UnresolvedStaticDot* node) override;
-  Result        Visit(UnresolvedStaticMethodCall* node) override;
+  Result        Visit(UnresolvedGlobalDot* node) override;
+  Result        Visit(UnresolvedGlobalMethodCall* node) override;
   Result        Visit(VarDeclaration* decl) override;
   Result        Visit(WhileStatement* stmt) override;
   Result        Visit(VarExpr* node) override;

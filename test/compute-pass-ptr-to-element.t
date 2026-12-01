@@ -9,7 +9,7 @@ class Struct {
 }
 
 class Compute {
-  static set(p : &int, value : int) {
+  global set(p : &int, value : int) {
     p = value;
   }
   compute(1, 1,1) main(cb : &ComputeBuiltins) {
