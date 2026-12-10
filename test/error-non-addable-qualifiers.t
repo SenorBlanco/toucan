@@ -14,3 +14,6 @@ var t : *Texture2D<RGBA8unorm>;
 var st : *sampleable Texture2D<RGBA8unorm> = t;
 var rt : *renderable Texture2D<RGBA8unorm> = t;
 var srt : *sampleable renderable Texture2D<RGBA8unorm> = t;
+
+var li : global int;
+var gi : global int = li;

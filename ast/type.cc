@@ -26,12 +26,13 @@ namespace Toucan {
 namespace {
 
 constexpr int kNonRemovableQualifiers = Type::Qualifier::ReadOnly | Type::Qualifier::WriteOnly;
-constexpr int kNonAddableQualifiers = Type::Qualifier::Uniform | Type::Qualifier::Storage | Type::Qualifier::Vertex | Type::Qualifier::Index | Type::Qualifier::Sampleable | Type::Qualifier::Renderable | Type::Qualifier::HostReadable | Type::Qualifier::HostWriteable;
+constexpr int kNonAddableQualifiers = Type::Qualifier::Global | Type::Qualifier::Uniform | Type::Qualifier::Storage | Type::Qualifier::Vertex | Type::Qualifier::Index | Type::Qualifier::Sampleable | Type::Qualifier::Renderable | Type::Qualifier::HostReadable | Type::Qualifier::HostWriteable;
 
 inline int roundUpTo(int modulus, int value) { return (value + modulus - 1) / modulus * modulus; }
 
 std::string QualifiersToString(int qualifiers, std::string sep) {
   std::string result;
+  if (qualifiers & Type::Qualifier::Global) { result += "global" + sep; }
   if (qualifiers & Type::Qualifier::Uniform) { result += "uniform" + sep; }
   if (qualifiers & Type::Qualifier::Storage) { result += "storage" + sep; }
   if (qualifiers & Type::Qualifier::Vertex) { result += "vertex" + sep; }

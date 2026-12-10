@@ -88,18 +88,19 @@ class Type {
   virtual bool        CanInitFrom(const ListType* type) const { return false; }
   virtual bool        ContainsRawPtr() const { return false; }
   enum Qualifier {
-    Uniform = 0x0001,
-    Storage = 0x0002,
-    Vertex = 0x0004,
-    Index = 0x0008,
-    Sampleable = 0x0010,
-    Renderable = 0x0020,
-    ReadOnly = 0x0040,
-    WriteOnly = 0x0080,
-    HostReadable = 0x100,
-    HostWriteable = 0x200,
-    Unfilterable = 0x0400,
-    Coherent = 0x0800,
+    Global = 0x0001,
+    Uniform = 0x0002,
+    Storage = 0x0004,
+    Vertex = 0x0008,
+    Index = 0x0010,
+    Sampleable = 0x0020,
+    Renderable = 0x0040,
+    ReadOnly = 0x0080,
+    WriteOnly = 0x0100,
+    HostReadable = 0x0200,
+    HostWriteable = 0x0400,
+    Unfilterable = 0x0800,
+    Coherent = 0x1000,
   };
 };
 
