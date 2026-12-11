@@ -14,4 +14,5 @@
 
 namespace Toucan {
 extern bool exitOnAbort;
+extern std::vector<std::string> numberedStrings;
 };  // namespace Toucan

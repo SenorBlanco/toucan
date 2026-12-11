@@ -15,4 +15,5 @@
 if(BUILD_TESTS)
   toucan_executable(empty SOURCES empty.t)
   toucan_executable(hello SOURCES hello.t)
+  toucan_executable(numbered-string SOURCES numbered-string.t)
 endif()

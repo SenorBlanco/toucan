@@ -42,6 +42,7 @@
 namespace Toucan {
 
 bool exitOnAbort;
+std::vector<std::string> numberedStrings;
 
 namespace {
 
@@ -1443,7 +1444,9 @@ void System_PrintLine(Array* buffer) {
 }
 #endif
 
-Object* System_GetString(uint8_t id) {
+void NoOpDeleter(void*) {}
+
+Object* System_GetString(uint32_t id) {
   static Object result;
 #if defined(_WIN32) && (defined(_M_IX86) || defined(__i386__))
   ControlBlock* controlBlock =
@@ -1451,12 +1454,21 @@ Object* System_GetString(uint8_t id) {
 #else
   ControlBlock* controlBlock = static_cast<ControlBlock*>(malloc(sizeof(ControlBlock)));
 #endif
+  const char* str = nullptr;
   result.ptr = nullptr; // FindNumberedString(i);
-  controlBlock->strongRefs = 2;
-  controlBlock->weakRefs = 2;
+  controlBlock->strongRefs = 1;
+  controlBlock->weakRefs = 1;
   controlBlock->type = nullptr; // uint8 array type
   controlBlock->arrayLength = 0; // strlen(result.ptr);
-  controlBlock->deleter = nullptr;
+  controlBlock->deleter = &NoOpDeleter;
+  if (id < numberedStrings.size()) {
+    auto s = numberedStrings[id].c_str();
+    controlBlock->arrayLength = strlen(s);
+    result.ptr = const_cast<char*>(s);
+  } else {
+    controlBlock->arrayLength = 0;
+    result.ptr = nullptr;
+  }
   result.controlBlock = controlBlock;
   return &result;
 }
