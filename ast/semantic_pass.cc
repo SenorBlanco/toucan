@@ -1449,6 +1449,13 @@ Result SemanticPass::Visit(ASTVectorType* node) {
 }
 
 Result SemanticPass::Visit(ASTAutoType* node) {
+  if (currentAutoType_->IsList()) {
+    auto listType = static_cast<ListType*>(currentAutoType_);
+    // if no type is given, list expressions default to arrays
+    const VarVector& types = listType->GetTypes();
+    if (types.size() == 0) return Error("inferred array type must contain at least one element");
+    return types_->GetArrayType(types[0]->type, types.size(), MemoryLayout::Default);
+  }
   return currentAutoType_;
 }
 

@@ -148,6 +148,9 @@ error-include-syntax.t:5: include argument is not a string literal
 error-include-syntax.t:7: include argument is not a string literal
 test/error-index-buffer-get.t
 error-index-buffer-get.t:6:  class Buffer<[]uint> has no method Get()
+test/error-inferred-array-invalid.t
+error-inferred-array-invalid.t:1:  inferred array type must contain at least one element
+error-inferred-array-invalid.t:3:  cannot store a value of type "{ int, float }" to a location of type "[2]int"
 test/error-int-literal-too-large.t
 test/error-invalid-class-casts.t
 error-invalid-class-casts.t:14:  cannot store a value of type "null" to a location of type "int"
@@ -404,6 +407,7 @@ test/include.t
 test/increment-with-side-effects.t
 test/indexed-bracketed-expr.t
 test/indexed-method-return.t
+test/inferred-array-var.t
 test/inherited-field.t
 test/inline-file.t
 test/later-class-field.t
