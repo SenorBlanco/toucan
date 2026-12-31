@@ -25,10 +25,12 @@ class Quaternion {
     var y = q.y;
     var z = q.z;
     var w = q.w;
-    return float<4,4>(float<4>(1.0-2.0*(y*y+z*z),     2.0*(x*y+z*w),     2.0*(x*z-y*w), 0.0),
-                      float<4>(    2.0*(x*y-z*w), 1.0-2.0*(x*x+z*z),     2.0*(y*z+x*w), 0.0),
-                      float<4>(    2.0*(x*z+y*w),     2.0*(y*z-x*w), 1.0-2.0*(x*x+y*y), 0.0),
-                      float<4>(              0.0,               0.0,               0.0, 1.0));
+    return float<4,4>{
+      {1.0-2.0*(y*y+z*z),     2.0*(x*y+z*w),     2.0*(x*z-y*w), 0.0},
+      {    2.0*(x*y-z*w), 1.0-2.0*(x*x+z*z),     2.0*(y*z+x*w), 0.0},
+      {    2.0*(x*z+y*w),     2.0*(y*z-x*w), 1.0-2.0*(x*x+y*y), 0.0},
+      {              0.0,               0.0,               0.0, 1.0}
+    };
   }
   var q : float<4>;
 }
